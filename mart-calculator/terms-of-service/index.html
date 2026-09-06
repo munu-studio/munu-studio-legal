@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service - Grocery Calculator (MUNU STUDIO)</title>
+<style>
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans", "Malgun Gothic", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
+  h1 { font-size: 24px; border-bottom: 2px solid #333; padding-bottom: 12px; }
+  h2 { font-size: 18px; margin-top: 36px; }
+  .updated { color: #777; font-size: 14px; margin-bottom: 32px; }
+  a { color: #0070BA; }
+  .lang-switch { font-size: 13px; margin-bottom: 24px; }
+  .lang-switch a { margin-right: 8px; }
+</style>
+<script>
+  (function() {
+    var exact = ["ko","en","ja","hi","pt-BR","es-MX","zh-Hans"];
+    var map = {"ko":"ko.html","en":"en.html","ja":"ja.html","hi":"hi.html","pt":"pt-BR.html","es":"es-MX.html","zh":"zh-Hans.html"};
+    var langs = navigator.languages || [navigator.language || navigator.userLanguage];
+    var target = null;
+    for (var i = 0; i < langs.length && !target; i++) {
+      var l = langs[i];
+      if (exact.indexOf(l) !== -1) { target = l + ".html"; break; }
+      var primary = l.split("-")[0];
+      if (map[primary]) { target = map[primary]; break; }
+    }
+    if (!target) target = "en.html";
+    window.location.replace(target);
+  })();
+</script>
+</head>
+<body>
+<noscript>
+<h1>Terms of Service</h1>
+<p>Please choose your language:</p>
+<ul>
+<li><a href="ko.html">한국어</a></li>
+<li><a href="en.html">English</a></li>
+<li><a href="ja.html">日本語</a></li>
+<li><a href="hi.html">हिन्दी</a></li>
+<li><a href="pt-BR.html">Português (Brasil)</a></li>
+<li><a href="es-MX.html">Español (México)</a></li>
+<li><a href="zh-Hans.html">简体中文</a></li>
+</ul>
+</noscript>
+<p>Redirecting to your language... / <a href="en.html">Click here if not redirected</a></p>
+</body>
+</html>
