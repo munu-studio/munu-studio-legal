@@ -15,17 +15,8 @@
 </style>
 <script>
   (function() {
-    var exact = ["ko","en","ja","hi","pt-BR","es-MX","zh-Hans"];
-    var map = {"ko":"ko.html","en":"en.html","ja":"ja.html","hi":"hi.html","pt":"pt-BR.html","es":"es-MX.html","zh":"zh-Hans.html"};
-    var langs = navigator.languages || [navigator.language || navigator.userLanguage];
-    var target = null;
-    for (var i = 0; i < langs.length && !target; i++) {
-      var l = langs[i];
-      if (exact.indexOf(l) !== -1) { target = l + ".html"; break; }
-      var primary = l.split("-")[0];
-      if (map[primary]) { target = map[primary]; break; }
-    }
-    if (!target) target = "en.html";
+    var lang = navigator.language || navigator.userLanguage || "";
+    var target = lang.indexOf("ko") === 0 ? "ko.html" : "en.html";
     window.location.replace(target);
   })();
 </script>
@@ -37,11 +28,6 @@
 <ul>
 <li><a href="ko.html">한국어</a></li>
 <li><a href="en.html">English</a></li>
-<li><a href="ja.html">日本語</a></li>
-<li><a href="hi.html">हिन्दी</a></li>
-<li><a href="pt-BR.html">Português (Brasil)</a></li>
-<li><a href="es-MX.html">Español (México)</a></li>
-<li><a href="zh-Hans.html">简体中文</a></li>
 </ul>
 </noscript>
 <p>Redirecting to your language... / <a href="en.html">Click here if not redirected</a></p>
